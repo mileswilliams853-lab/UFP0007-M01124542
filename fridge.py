@@ -1,48 +1,32 @@
 from appliance import Appliance
 
 class Fridge(Appliance):
-    # Child class for refrigerators
 
-    def __init__(self, name, power_watts, hours_used, cost_per_kwh, compressor_factor=0.4):
+    def __init__(self, name, power_watts, hours_used,
+                 cost_per_kwh, compressor_factor):
 
-        # Call the parent constructor
-        super().__init__(name, power_watts, hours_used, cost_per_kwh)
+        super().__init__(
+            name, power_watts, hours_used, cost_per_kwh
+        )
 
-        # Private attribute
-        self.__compressor_factor = 0.4
-
-        # Validate compressor factor
         self.set_compressor_factor(compressor_factor)
 
-    # Getter method
     def get_compressor_factor(self):
         return self.__compressor_factor
 
-    # Setter method with validation
     def set_compressor_factor(self, factor):
+        if isinstance(factor, bool) or not isinstance(factor, (int, float)):
+            raise ValueError("Compressor factor must be a number.")
 
-        if isinstance(factor, (int, float)) and not isinstance(factor, bool) and 0 < factor <= 1:
-            self.__compressor_factor = factor
-            return True
+        if factor <= 0 or factor > 1:
+            raise ValueError("Compressor factor must be between 0 and 1.")
 
-        return False
+        self.__compressor_factor = float(factor)
 
-    # Override the parent's energy calculation
+    # Parent energy calculation
+
     def calculate_energy_kwh(self):
-
-        normal_energy = super().calculate_energy_kwh()
-
-        # A fridge compressor does not run continuously
-        return normal_energy * self.__compressor_factor
-
-    # Convert fridge information into a row for saving
-    def to_row(self):
-        return [
-            "Fridge",
-            self.get_name(),
-            self.get_power_watts(),
-            self.get_hours_used(),
-            self.get_cost_per_kwh(),
-            self.__compressor_factor
-        ]
-
+        return (
+            super().calculate_energy_kwh()
+            * self.__compressor_factor
+        )

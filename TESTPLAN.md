@@ -16,8 +16,8 @@ saving and loading of the Home Energy Monitor.
 | 8 | Enter negative electricity cost | Input rejected |
 | 9 | Enter invalid compressor factor | Input rejected |
 | 10 | Create an air conditioner | Correct energy calculated |
-| 11 | Save appliance information | CSV file created |
-| 12 | Load appliance information | Saved objects recreated |
+| 11 | Save appliances information | CSV file created |
+| 12 | Load appliances information | Saved objects recreated |
 
 ## Test Results
 
