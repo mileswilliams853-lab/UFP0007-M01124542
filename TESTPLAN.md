@@ -1,7 +1,7 @@
 # Home Energy Monitor - Test Plan
 
 ## Purpose
-To test the functionality, calculations, validation,
+To test the programming, calculations, validation,
 saving and loading of the Home Energy Monitor.
 
 | Test | Description | Expected Result |
@@ -21,17 +21,17 @@ saving and loading of the Home Energy Monitor.
 
 ## Test Results
 
-All 10 automated unit tests passed successfully using Python unittest.
+All 10 programme tests passed successfully using Python unittest.
 
 Command used:
 `python -m unittest test_appliance -v`
 
-The tests confirmed:
+My tests confirmed that:
 - Appliance creation works.
 - Energy consumption calculations are correct.
 - Electricity cost calculations are correct.
 - Invalid inputs are rejected.
-- Fridge compressor factor validation works.
+- Fridge compressor validation works.
 - Air conditioner energy calculations work.
 
 Saving and loading were also tested successfully using `appliances.csv`.
