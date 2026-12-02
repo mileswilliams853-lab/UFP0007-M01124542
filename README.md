@@ -14,8 +14,7 @@ I chose to make a Home Energy Monitor because I wanted to learn how to create a 
    UFP0007-M01124542
 
 ## Author
-Miles Williams 
-ID M01124542
+Miles Williams - ID M01124542
 
 ## Module
 UFP0007
