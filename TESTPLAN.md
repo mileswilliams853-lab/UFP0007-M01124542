@@ -1,37 +1,38 @@
 # Home Energy Monitor - Test Plan
 
-## Purpose
-To test the programming, calculations, validation,
-saving and loading of the Home Energy Monitor.
+## 1. Purpose
 
-| Test | Description | Expected Result |
-|---|---|---|
-| 1 | Create an appliance | Appliance object created |
-| 2 | Calculate energy consumption | Correct kWh returned |
-| 3 | Calculate electricity cost | Correct cost returned |
-| 4 | Enter an empty appliance name | Input rejected |
-| 5 | Enter negative power | Input rejected |
-| 6 | Enter zero power | Input rejected |
-| 7 | Enter more than 24 hours | Input rejected |
-| 8 | Enter negative electricity cost | Input rejected |
-| 9 | Enter invalid compressor factor | Input rejected |
-| 10 | Create an air conditioner | Correct energy calculated |
-| 11 | Save appliances information | CSV file created |
-| 12 | Load appliances information | Saved objects recreated |
+The purpose is to check the
+programming, calculations, validation, saving
+and loading of the Home Energy Monitor by testing.
+In order to know that the program works correctly and there are no faults.
 
-## Test Results
+## 2. Test Results
 
-All 10 programme tests passed successfully using Python unittest.
+| Test | Input / Action | Expected Result | Final Result | Status |
+|---|---|---|---|---|
+| 1 | Create Test appliance | Object created and correct name returned | Appliance was successfully created | PASS |
+| 2 | 100W for 2 hours | 2 kWh | Energy calculation reurned 2 kWh | PASS |
+| 3 | 2 kWh at Rs 10 | Rs 20 | First FAILED since expected value wasn't set correct was Rs25.
+I corrected it to Rs20, test PASSED | PASS |
+| 4 | Enter empty appliance name ("") | Rejected | FAILED since test expected False instead ValueError. I updated and it PASSED | PASS |
+| 5 | Negative power | Rejected with ValueError| Expected False then updated test to expect ValueError, test PASSED | PASS |
+| 6 | Zero power | Rejected with ValueError | Expected False then updated test to expect ValueError, test PASSED | PASS
+| 7 | Enter 25 hours usage | Rejected above 24 hours with ValueError | Expected False then updated test to expect ValueError, test PASSED | PASS |
+| 8 | Negative electricity cost | Rejected with ValueError | Program rejected the negative electricity cost by raising ValueError | PASS |
+| 9 | Set fridge compressor factor 1.5 | Rejected with ValueError | Program rejected the compressor factor of 1.5 rasing ValueError | PASS |
+| 10 | Calculate fridge energy using 150W, 24 hours and compressor factor 0.4| 1.44 kWh | The calculation did return 1.44 kWh successfully | PASS |
+
+## 3. Automated Testing
+
+The automated tests were carried out using Python's unittest framework.
 
 Command used:
-`python -m unittest test_appliance -v`
+python -m unittest test_appliance -v
 
-My tests confirmed that:
-- Appliance creation works.
-- Energy consumption calculations are correct.
-- Electricity cost calculations are correct.
-- Invalid inputs are rejected.
-- Fridge compressor validation works.
-- Air conditioner energy calculations work.
+The test results were recorded after running the command, including the total number of tests passed and any of the failures.
 
-Saving and loading were also tested successfully using `appliances.csv`.
+## 4. Conclusion
+
+The tests done helped to check whether the Home Energy Monitor works correctly with normal, boundary and invalid inputs. During testing, some tests first failed because the expected results did not match the program's actual behaviour. These problems were investigated, corrected and tested again. 
+All 10 tests passed after the corrections.
