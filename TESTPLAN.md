@@ -13,8 +13,7 @@ In order to know that the program works correctly and there are no faults.
 |---|---|---|---|---|
 | 1 | Create Test appliance | Object created and correct name returned | Appliance was successfully created | PASS |
 | 2 | 100W for 2 hours | 2 kWh | Energy calculation reurned 2 kWh | PASS |
-| 3 | 2 kWh at Rs 10 | Rs 20 | First FAILED since expected value wasn't set correct was Rs25.
-I corrected it to Rs20, test PASSED | PASS |
+| 3 | 2 kWh at Rs 10 | Rs 20 | First FAILED since expected value wasn't set correct was Rs25, I corrected it to Rs20, test PASSED | PASS |
 | 4 | Enter empty appliance name ("") | Rejected | FAILED since test expected False instead ValueError. I updated and it PASSED | PASS |
 | 5 | Negative power | Rejected with ValueError| Expected False then updated test to expect ValueError, test PASSED | PASS |
 | 6 | Zero power | Rejected with ValueError | Expected False then updated test to expect ValueError, test PASSED | PASS
