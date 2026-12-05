@@ -11,7 +11,7 @@ I chose to make a Home Energy Monitor because I wanted to learn how to create a 
 1. Open the project in VS Code.
 2. Open the terminal.
 3. Run the program using:
-   UFP0007-M01124542
+   python main.py
 
 ## Author
 Miles Williams - ID M01124542
